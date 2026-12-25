@@ -1,4 +1,4 @@
-/// All 12 supported UI localizations, auto-selected from the Windows UI language.
+/// All 11 supported UI localizations, auto-selected from the Windows UI language.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
     En,
@@ -12,7 +12,6 @@ pub enum Lang {
     Ru,
     Uk,
     Ko,
-    He,
 }
 
 pub struct Strings {
@@ -67,13 +66,28 @@ impl Lang {
             0x19 => Lang::Ru,
             0x22 => Lang::Uk,
             0x12 => Lang::Ko,
-            0x0D => Lang::He,
             _ => Lang::En,
         }
     }
 
     #[cfg(windows)]
     pub fn system() -> Self {
+        if let Ok(raw) = std::env::var("RUSTLUCENT_LANG") {
+            match raw.trim().to_ascii_lowercase().as_str() {
+                "en" | "en-us" => return Lang::En,
+                "de" | "de-de" => return Lang::De,
+                "es" | "es-us" => return Lang::Es,
+                "id" | "id-id" => return Lang::Id,
+                "ja" | "ja-jp" => return Lang::Ja,
+                "tr" | "tr-tr" => return Lang::Tr,
+                "zh-cn" => return Lang::ZhCn,
+                "zh-tw" => return Lang::ZhTw,
+                "ru" | "ru-ru" => return Lang::Ru,
+                "uk" | "uk-ua" => return Lang::Uk,
+                "ko" | "ko-kr" => return Lang::Ko,
+                _ => {}
+            }
+        }
         // SAFETY: Win32 query returning the current user's UI LANGID with no pointers or side effects.
         let langid = unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() };
         Self::from_langid(langid)
@@ -97,7 +111,6 @@ impl Lang {
             Lang::Ru => &STRINGS_RU,
             Lang::Uk => &STRINGS_UK,
             Lang::Ko => &STRINGS_KO,
-            Lang::He => &STRINGS_HE,
         }
     }
 }
@@ -476,40 +489,6 @@ static STRINGS_KO: Strings = Strings {
     exit: "종료",
 };
 
-static STRINGS_HE: Strings = Strings {
-    desktop: "שולחן עבודה",
-    visible_window: "כשחלון פעיל",
-    maximized_window: "כשקיים חלון מלא",
-    start_opened: "כש'התחל' פתוח",
-    search_opened: "כש'חיפוש' פתוח",
-    task_view_opened: "כש'תצוגת משימה' פתוחה",
-    enabled: "פעיל",
-    show_line: "הצג גבול שורת משימות",
-    accent_color: "צבע דגש",
-    normal: "רגיל",
-    opaque: "אטום",
-    clear: "נקה",
-    acrylic: "אקרילי",
-    advanced: "מתקדם",
-    open_log: "פתח קובץ יומן",
-    log_verbosity: "רמת פירוט יומן",
-    verb_off: "כבוי",
-    verb_critical: "קריטי",
-    verb_error: "שגיאה",
-    verb_warn: "אזהרה",
-    verb_info: "מידע",
-    verb_debug: "ניפוי",
-    verb_trace: "עקיבה",
-    dump_state: "רשום מצב דינמי ליומן",
-    edit_settings: "ערוך הגדרות",
-    reset_defaults: "איפוס לברירת מחדל",
-    disable_saving: "בטל שמירת הגדרות",
-    reset_dynamic: "Reset dynamic state",
-    run_at_boot: "הפעל באתחול",
-    tips_and_tricks: "טיפים וטריקים",
-    exit: "יציאה",
-};
-
 pub fn tr() -> &'static Strings {
     Lang::system().strings()
 }
@@ -519,7 +498,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn maps_all_12_windows_langids() {
+    fn maps_all_11_windows_langids() {
         assert_eq!(Lang::from_langid(0x0409), Lang::En);
         assert_eq!(Lang::from_langid(0x0407), Lang::De);
         assert_eq!(Lang::from_langid(0x540A), Lang::Es);
@@ -531,7 +510,63 @@ mod tests {
         assert_eq!(Lang::from_langid(0x0419), Lang::Ru);
         assert_eq!(Lang::from_langid(0x0422), Lang::Uk);
         assert_eq!(Lang::from_langid(0x0412), Lang::Ko);
-        assert_eq!(Lang::from_langid(0x040D), Lang::He);
-        assert_eq!(Lang::from_langid(0x040C), Lang::En); // fallback
+        // Removed / unsupported languages fall back cleanly to English.
+        assert_eq!(Lang::from_langid(0x040D), Lang::En);
+        assert_eq!(Lang::from_langid(0x040C), Lang::En);
+    }
+
+    #[test]
+    fn all_11_languages_have_non_empty_strings() {
+        for lang in [
+            Lang::En,
+            Lang::De,
+            Lang::Es,
+            Lang::Id,
+            Lang::Ja,
+            Lang::Tr,
+            Lang::ZhCn,
+            Lang::ZhTw,
+            Lang::Ru,
+            Lang::Uk,
+            Lang::Ko,
+        ] {
+            let s = lang.strings();
+            let all = [
+                s.desktop,
+                s.visible_window,
+                s.maximized_window,
+                s.start_opened,
+                s.search_opened,
+                s.task_view_opened,
+                s.enabled,
+                s.show_line,
+                s.accent_color,
+                s.normal,
+                s.opaque,
+                s.clear,
+                s.acrylic,
+                s.advanced,
+                s.open_log,
+                s.log_verbosity,
+                s.verb_off,
+                s.verb_critical,
+                s.verb_error,
+                s.verb_warn,
+                s.verb_info,
+                s.verb_debug,
+                s.verb_trace,
+                s.dump_state,
+                s.edit_settings,
+                s.reset_defaults,
+                s.disable_saving,
+                s.reset_dynamic,
+                s.run_at_boot,
+                s.tips_and_tricks,
+                s.exit,
+            ];
+            for val in all {
+                assert!(!val.trim().is_empty(), "empty string in {lang:?}");
+            }
+        }
     }
 }

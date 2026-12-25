@@ -6,7 +6,7 @@ mod win {
         WindowSnapshot, load_settings, resolve_live_state, save_settings,
     };
     use crate::fluent_menu::{MenuItem, show_fluent_menu};
-    use crate::i18n::tr;
+    use crate::i18n::{Lang, tr};
     use crate::tap_ipc::{
         EVT_READY_NAME, EVT_STOP_NAME, EVT_UPDATE_NAME, MODE_ACRYLIC, MODE_BLUR, MODE_CLEAR,
         MODE_NORMAL, MODE_OPAQUE, SHM_NAME, STATUS_DIAG_FAILED, STATUS_READY, STATUS_STOPPED,
@@ -1565,13 +1565,19 @@ mod win {
                 set_startup_enabled(!is_startup_enabled());
             }
             ID_TIPS => {
-                let title = wide_null("İpuçları ve püf noktalar - RustlucentTB");
-                let body = wide_null(
+                let title = wide_null(&format!("{} - RustlucentTB", tr().tips_and_tricks));
+                let body_text = if Lang::system() == Lang::Tr {
                     "• Masaüstü, Tam ekran, Başlat, Arama ve Görev Görünümü için ayrı görev çubuğu stilleri seçebilirsiniz.\n\
                      • Vurgu Rengi penceresinde rengi sürüklerken görev çubuğu canlı güncellenir.\n\
                      • Buzlu cam (Akrilik) bulanıklığı için Windows Ayarlar → Kişiselleştirme → Renkler → Saydamlık efektleri açık olmalıdır.\n\
-                     • Ayarlar doğrudan settings.json dosyasına kaydedilir ve canlı izlenir.",
-                );
+                     • Ayarlar doğrudan settings.json dosyasına kaydedilir ve canlı izlenir."
+                } else {
+                    "• Choose separate taskbar styles for Desktop, Maximized window, Start, Search, and Task View.\n\
+                     • The taskbar updates live while dragging in the color picker.\n\
+                     • Blurred Acrylic requires Windows Settings > Personalization > Colors > Transparency effects to be turned on.\n\
+                     • Settings are saved to settings.json and reloaded automatically."
+                };
+                let body = wide_null(body_text);
                 // SAFETY: Displays standard modal informational MessageBox.
                 unsafe {
                     MessageBoxW(

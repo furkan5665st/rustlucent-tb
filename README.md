@@ -24,7 +24,7 @@
 - Customize taskbar color and transparency with a live color picker.
 - Toggle the top taskbar border line per state.
 - Control everything from a dark, animated system tray menu.
-- Automatically match your system language (12 languages supported).
+- Automatically match your system language (11 languages supported).
 - Optionally start automatically with Windows with no console window.
 - Automatically restore the default taskbar appearance when exiting.
 - Save and reload settings automatically from a JSON configuration file.

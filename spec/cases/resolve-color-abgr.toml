@@ -1,0 +1,4 @@
+bin.name = "rustlucent-tb"
+args = ["--resolve-state", "settings.json", "--state", "maximized_window"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,4 @@
+bin.name = "rustlucent-tb"
+args = ["--unknown-flag"]
+status.code = 2
+fs.sandbox = true

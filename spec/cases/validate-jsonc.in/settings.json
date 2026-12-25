@@ -1,0 +1,47 @@
+// JSONC header comment
+{
+  "$schema": "https://example.com/settings.schema.json",
+  "desktop_appearance": {
+    "accent": "clear",
+    "color": "#00000000",
+    "show_peek": false,
+    "show_line": false,
+    "blur_radius": 9.0
+  },
+  "maximized_window_appearance": {
+    "enabled": true,
+    "accent": "acrylic",
+    "color": "#11223344",
+    "show_peek": true,
+    "show_line": true,
+    "blur_radius": 9.0,
+    "rules": {
+      "window_class": {},
+      "window_title": {
+        "İstanbul": {
+          "accent": "opaque",
+          "color": "#FF0000FF",
+          "show_peek": true,
+          "show_line": true,
+          "blur_radius": 9.0
+        }
+      },
+      "process_name": {}
+    }
+  },
+  "task_view_opened_appearance": {
+    "enabled": true,
+    "accent": "normal",
+    "color": "#00000000",
+    "show_peek": false,
+    "show_line": true,
+    "blur_radius": 9.0
+  },
+  "ignored_windows": {
+    "window_class": [],
+    "window_title": [],
+    "process_name": []
+  },
+  "disable_saving": false,
+  "verbosity": "warn"
+}

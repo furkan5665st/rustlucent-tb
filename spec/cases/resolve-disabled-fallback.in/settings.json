@@ -1,0 +1,17 @@
+{
+  "desktop_appearance": {
+    "accent": "clear",
+    "color": "#00000000",
+    "show_peek": false,
+    "show_line": false,
+    "blur_radius": 9.0
+  },
+  "start_opened_appearance": {
+    "enabled": false,
+    "accent": "normal",
+    "color": "#00000000",
+    "show_peek": true,
+    "show_line": true,
+    "blur_radius": 9.0
+  }
+}

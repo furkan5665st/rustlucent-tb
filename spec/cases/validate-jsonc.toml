@@ -1,0 +1,4 @@
+bin.name = "rustlucent-tb"
+args = ["--validate", "settings.json"]
+status.code = 0
+fs.sandbox = true
